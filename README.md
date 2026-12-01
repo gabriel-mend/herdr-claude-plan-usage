@@ -1,4 +1,4 @@
-<p align="center"><img src="cover.png" width="100%" alt="The Claude mods in the Herdr.app sidebar (chats, project names and account blurred)"></p>
+<p align="center"><img src="cover.png" width="420" alt="Plan usage section: rate-limit bar with percentage and reset countdown"></p>
 
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-plan-usage logo"></p>
 
