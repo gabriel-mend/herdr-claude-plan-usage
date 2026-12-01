@@ -8,9 +8,11 @@ The chevron in the header **minimizes** the section to just its title, and expan
 
 ## How it works
 
-Each bar is one rate-limit window of your plan. The numbers on the right show how much you have used and how long until it resets. In this example, 4% of the 7-day window is used and it resets in 5 days and 3 hours.
+Each bar is one rate-limit window of your plan. The numbers on the right show how much you have used and how long until it resets.
 
-<p align="center"><img src="cover-plan-usage.png" width="420" alt="Plan usage section: rate-limit bar with percentage and reset countdown"></p>
+<p align="center"><img src="banner-plan-usage.png" width="100%" alt="Plan Usage: example 5h and 7d rate-limit bars with reset countdown"></p>
+
+<p align="center"><sub>Illustration with sample data.</sub></p>
 
 ## The Claude mods
 
