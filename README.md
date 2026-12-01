@@ -1,5 +1,3 @@
-<p align="center"><img src="cover.png" width="420" alt="Plan usage section: rate-limit bar with percentage and reset countdown"></p>
-
 <p align="center"><img src="logo.svg" width="120" alt="herdr-claude-plan-usage logo"></p>
 
 # herdr-claude-plan-usage
@@ -7,6 +5,12 @@
 A Herdr.app sidebar mod showing your **Claude plan rate-limit usage** (5h and 7d windows, with reset countdown). Claude Pro/Max only.
 
 The chevron in the header **minimizes** the section to just its title, and expands it back to its previous height. It resizes the mod's own layout block, so the block needs `"min": 42`.
+
+## How it works
+
+Each bar is one rate-limit window of your plan. The numbers on the right show how much you have used and how long until it resets. In this example, 4% of the 7-day window is used and it resets in 5 days and 3 hours.
+
+<p align="center"><img src="cover-plan-usage.png" width="420" alt="Plan usage section: rate-limit bar with percentage and reset countdown"></p>
 
 ## The Claude mods
 
@@ -78,7 +82,7 @@ Add it as a block in a personal layout:
 { "id": "claude-plan-usage", "type": "block", "size": { "px": 96 }, "min": 42, "content": { "mod": "claude-plan-usage" } }
 ```
 
-## How it works
+## Under the hood
 
 The statusLine hook prints nothing; it saves `rate_limits` to `<profile>/state/herdr-usage.json` (using `CLAUDE_CONFIG_DIR` when set). Values refresh whenever a Claude session gets a response. The mod shows the active account from `~/.claude/state/herdr-accounts.json` (see [herdr-claude-accounts](https://github.com/gabriel-mend/herdr-claude-accounts)), or the main profile if that file is absent.
 
