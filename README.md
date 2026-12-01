@@ -10,7 +10,7 @@ The chevron in the header **minimizes** the section to just its title, and expan
 
 Each bar is one rate-limit window of your plan. The numbers on the right show how much you have used and how long until it resets.
 
-<p align="center"><img src="banner-plan-usage.png" width="100%" alt="Plan Usage: example 5h and 7d rate-limit bars with reset countdown"></p>
+<p align="center"><img src="preview.png" width="100%" alt="Plan Usage: example 5h and 7d rate-limit bars with reset countdown"></p>
 
 <p align="center"><sub>Illustration with sample data.</sub></p>
 
@@ -32,14 +32,21 @@ Needs Herdr.app, Claude Code, `git` and `python3`. Paste into a terminal; runnin
 (
 set -e
 MODS="$HOME/.config/herdr-app/mods"
-mkdir -p "$MODS" "$HOME/.claude/hooks"
+SRC="$HOME/.local/share/herdr-claude-mods"
+mkdir -p "$MODS" "$SRC" "$HOME/.claude/hooks"
 for m in claude-context claude-plan-usage claude-accounts; do
-  if [ -d "$MODS/$m/.git" ]; then git -C "$MODS/$m" pull --ff-only
-  elif [ -e "$MODS/$m" ]; then echo "skipped $m: $MODS/$m exists and is not a git clone"
-  else git clone "https://github.com/gabriel-mend/herdr-$m" "$MODS/$m"
+  if [ -d "$SRC/$m/.git" ]; then git -C "$SRC/$m" pull --ff-only
+  else git clone "https://github.com/gabriel-mend/herdr-$m" "$SRC/$m"
+  fi
+  if [ -e "$MODS/$m" ] && [ ! -e "$MODS/$m/.from-repo" ]; then
+    echo "skipped $m: $MODS/$m already exists and was not installed by this script"
+  else
+    mkdir -p "$MODS/$m"
+    cp -R "$SRC/$m/mods/$m/." "$MODS/$m/"
+    touch "$MODS/$m/.from-repo"
   fi
 done
-cp "$MODS/claude-plan-usage/claude-hook/herdr-usage-statusline.py" "$HOME/.claude/hooks/"
+cp "$SRC/claude-plan-usage/mods/claude-plan-usage/herdr-usage-statusline.py" "$HOME/.claude/hooks/"
 python3 - <<'PY'
 import json, os
 p = os.path.expanduser("~/.claude/settings.json")
@@ -67,9 +74,11 @@ Switch to it with `herdr-app do layout.switch --name <your-layout>`. Changing to
 ## Install only this mod
 
 ```sh
-git clone https://github.com/gabriel-mend/herdr-claude-plan-usage ~/.config/herdr-app/mods/claude-plan-usage
+git clone https://github.com/gabriel-mend/herdr-claude-plan-usage
+mkdir -p ~/.config/herdr-app/mods
+cp -R herdr-claude-plan-usage/mods/claude-plan-usage ~/.config/herdr-app/mods/
 herdr-app check ~/.config/herdr-app/mods/claude-plan-usage
-mkdir -p ~/.claude/hooks && cp ~/.config/herdr-app/mods/claude-plan-usage/claude-hook/herdr-usage-statusline.py ~/.claude/hooks/
+mkdir -p ~/.claude/hooks && cp ~/.config/herdr-app/mods/claude-plan-usage/herdr-usage-statusline.py ~/.claude/hooks/
 ```
 
 Add to `~/.claude/settings.json`:

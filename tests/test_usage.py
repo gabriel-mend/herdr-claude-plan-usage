@@ -1,6 +1,6 @@
 import json, os, subprocess, sys, tempfile, time, unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mods", "claude-plan-usage")
 
 
 def script(path, home, stdin="", config_dir=None):
@@ -20,7 +20,7 @@ class UsageTest(unittest.TestCase):
         self.window = {"used_percentage": 6, "resets_at": time.time() + 3600}
 
     def hook(self, payload, config_dir=None):
-        return script("claude-hook/herdr-usage-statusline.py", self.home, payload, config_dir)
+        return script("herdr-usage-statusline.py", self.home, payload, config_dir)
 
     def usage(self):
         return json.loads(script("usage.py", self.home))

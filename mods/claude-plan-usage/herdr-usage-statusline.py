@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""statusLine command: saves plan rate-limit usage for the Herdr agent-context mod. Prints nothing."""
+"""statusLine command: saves plan rate-limit usage for the Herdr claude-plan-usage mod. Prints nothing."""
 import json, os, sys, tempfile
 try:
     rl = json.load(sys.stdin).get("rate_limits")
